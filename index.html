@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Countdown 2026</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+        }
+
+        .countdown-container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .countdown-item:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .countdown-item span {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-container">
+        <h1>Countdown to New Year 2026</h1>
+        <div class="countdown">
+            <div class="countdown-item">
+                <span id="days"></span>
+                <div>Days</div>
+            </div>
+            <div class="countdown-item">
+                <span id="hours"></span>
+                <div>Hours</div>
+            </div>
+            <div class="countdown-item">
+                <span id="minutes"></span>
+                <div>Minutes</div>
+            </div>
+            <div class="countdown-item">
+                <span id="seconds"></span>
+                <div>Seconds</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const countdown = () => {
+            const countDate = new Date('January 1, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const gap = countDate - now;
+
+            const seconds = 1000;
+            const minutes = seconds * 60;
+            const hours = minutes * 60;
+            const days = hours * 24;
+
+            const textDays = Math.floor(gap / days);
+            const textHours = Math.floor((gap % days) / hours);
+            const textMinutes = Math.floor((gap % hours) / minutes);
+            const textSeconds = Math.floor((gap % minutes) / seconds);
+
+            document.getElementById('days').innerText = textDays;
+            document.getElementById('hours').innerText = textHours;
+            document.getElementById('minutes').innerText = textMinutes;
+            document.getElementById('seconds').innerText = textSeconds;
+        };
+
+        setInterval(countdown, 1000);
+    </script>
+</body>
+</html>
